@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rock+3D&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="header rock-3d-regular">
+        <h1 id="pageTitle" style="font-size: 50px;">Rock Paper Scissors</h1>
+    </div>
+    <div class="main">
+        <div class="items">
+                <div class="icon icon-border">
+                    <button class="btn" style="transform: rotate(90deg);">
+                        <i class="fa-regular fa-hand-back-fist btn" ></i>
+                    </button>
+                </div>
+                <div class="icon icon-border">
+                    <button class="btn">
+                        <i class="fa-regular fa-hand btn"></i>
+                    </button>
+                </div>
+                <div class="icon icon-border">
+                    <button class="btn" style="transform: scaleX(-1);">
+                        <i class="fa-regular fa-hand-scissors btn"></i>
+                    </button>
+                </div>
+        </div>
+    </div>
+    <div class="scorecard rock-3d-regular" style="font-size: 30px;">
+            <p class="score">Your Score : 00</p>
+            <p class="score">Computer's Score : 00</p>
+    </div>
+    <div class="result" >
+        <p class="rock-3d-regular">Computer Selected : -------- </p>
+        <p class="rock-3d-regular" style="font-size: 50px;">Result</p>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -15,6 +15,7 @@ A clean, modern, and interactive **Rock Paper Scissors** web game built with pur
   - <kbd>P</kbd> for Paper
   - <kbd>S</kbd> for Scissors
 - **🔄 Reset Function**: One-click reset button to start fresh with zeroed scores.
+- **🌙 Dark / Light Mode Toggle**: Seamless theme switching with saved preference via `localStorage` and system preference detection (`prefers-color-scheme`).
 - **📱 Fully Responsive**: Designed with modern CSS Flexbox and Grid to look great on desktop, tablet, and mobile screens.
 
 ---

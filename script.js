@@ -229,3 +229,39 @@ function animateButtonPress(choice) {
         setTimeout(() => btn.classList.remove("btn-pressed"), 150);
     }
 }
+
+// 8. THEME TOGGLE (LIGHT / DARK MODE)
+const themeToggleBtn = document.getElementById("theme-toggle");
+const themeIcon = themeToggleBtn.querySelector("i");
+
+/**
+ * Apply theme to document and update toggle icon & ARIA attributes
+ */
+function applyTheme(isDark) {
+    if (isDark) {
+        document.body.classList.add("dark-mode");
+        themeIcon.className = "fa-solid fa-sun";
+        themeToggleBtn.setAttribute("aria-label", "Switch to light mode");
+        themeToggleBtn.setAttribute("title", "Switch to light mode");
+    } else {
+        document.body.classList.remove("dark-mode");
+        themeIcon.className = "fa-solid fa-moon";
+        themeToggleBtn.setAttribute("aria-label", "Switch to dark mode");
+        themeToggleBtn.setAttribute("title", "Switch to dark mode");
+    }
+}
+
+// Check saved preference in localStorage or fall back to system dark mode preference
+const savedTheme = localStorage.getItem("rps-theme");
+const prefersDarkMode = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+const initialDark = savedTheme === "dark" || (!savedTheme && prefersDarkMode);
+applyTheme(initialDark);
+
+// Toggle theme on button click
+themeToggleBtn.addEventListener("click", () => {
+    const isCurrentlyDark = document.body.classList.contains("dark-mode");
+    const nextIsDark = !isCurrentlyDark;
+    applyTheme(nextIsDark);
+    localStorage.setItem("rps-theme", nextIsDark ? "dark" : "light");
+});
+

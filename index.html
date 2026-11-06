@@ -3,44 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rock Paper Scissors</title>
-    <link rel="stylesheet" href="style.css"> 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Rock Paper Scissors Game</title>
+    
+    <!-- Google Fonts: Poppins (Clean, modern, and readable) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rock+3D&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons (v6.5.2 CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="header rock-3d-regular">
-        <h1 id="pageTitle" style="font-size: 50px;">Rock Paper Scissors</h1>
-    </div>
-    <div class="main">
-        <div class="items">
-                <div class="icon icon-border">
-                    <button class="btn" style="transform: rotate(90deg);">
-                        <i class="fa-regular fa-hand-back-fist btn" ></i>
-                    </button>
+    <main class="game-container">
+        <!-- Game Header -->
+        <header class="game-header">
+            <h1 class="game-title">
+                <i class="fa-solid fa-gamepad title-icon"></i> Rock Paper Scissors
+            </h1>
+            <p class="game-subtitle">Choose your weapon and test your luck against the computer!</p>
+        </header>
+
+        <!-- Scoreboard Section -->
+        <section class="scoreboard" aria-label="Scoreboard">
+            <div class="score-card player-card">
+                <div class="score-icon">
+                    <i class="fa-solid fa-user"></i>
                 </div>
-                <div class="icon icon-border">
-                    <button class="btn">
-                        <i class="fa-regular fa-hand btn"></i>
-                    </button>
+                <div class="score-details">
+                    <span class="score-label">You</span>
+                    <span id="player-score" class="score-val">0</span>
                 </div>
-                <div class="icon icon-border">
-                    <button class="btn" style="transform: scaleX(-1);">
-                        <i class="fa-regular fa-hand-scissors btn"></i>
-                    </button>
+            </div>
+
+            <div class="score-card tie-card">
+                <div class="score-icon">
+                    <i class="fa-solid fa-handshake"></i>
                 </div>
-        </div>
-    </div>
-    <div class="scorecard rock-3d-regular" style="font-size: 30px;">
-            <p class="score">Your Score : 00</p>
-            <p class="score">Computer's Score : 00</p>
-    </div>
-    <div class="result" >
-        <p class="rock-3d-regular">Computer Selected : -------- </p>
-        <p class="rock-3d-regular" style="font-size: 50px;">Result</p>
-    </div>
+                <div class="score-details">
+                    <span class="score-label">Ties</span>
+                    <span id="tie-score" class="score-val">0</span>
+                </div>
+            </div>
+
+            <div class="score-card computer-card">
+                <div class="score-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div class="score-details">
+                    <span class="score-label">Computer</span>
+                    <span id="computer-score" class="score-val">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Battle Arena (Showdown preview) -->
+        <section class="battle-arena" aria-label="Battle Arena">
+            <div class="fighter-box">
+                <span class="fighter-tag">Your Choice</span>
+                <div id="player-display" class="choice-circle">
+                    <i class="fa-solid fa-circle-question placeholder-icon"></i>
+                </div>
+                <span id="player-choice-name" class="choice-name">Waiting...</span>
+            </div>
+
+            <div class="vs-badge">
+                <span>VS</span>
+            </div>
+
+            <div class="fighter-box">
+                <span class="fighter-tag">Computer's Choice</span>
+                <div id="computer-display" class="choice-circle computer-circle">
+                    <i class="fa-solid fa-circle-question placeholder-icon"></i>
+                </div>
+                <span id="computer-choice-name" class="choice-name">Waiting...</span>
+            </div>
+        </section>
+
+        <!-- Result Announcement Banner -->
+        <section class="result-section">
+            <div id="result-banner" class="result-banner">
+                <h2 id="result-heading" class="result-heading">Ready to Play!</h2>
+                <p id="result-message" class="result-message">Click Rock, Paper, or Scissors below to start.</p>
+            </div>
+        </section>
+
+        <!-- Choice Selection Buttons -->
+        <section class="choices-container" aria-label="Select your move">
+            <button class="choice-btn btn-rock" data-choice="rock" aria-label="Select Rock">
+                <div class="btn-icon">
+                    <i class="fa-solid fa-hand-back-fist"></i>
+                </div>
+                <span class="btn-label">Rock</span>
+                <span class="btn-kbd" title="Shortcut key">R</span>
+            </button>
+
+            <button class="choice-btn btn-paper" data-choice="paper" aria-label="Select Paper">
+                <div class="btn-icon">
+                    <i class="fa-solid fa-hand"></i>
+                </div>
+                <span class="btn-label">Paper</span>
+                <span class="btn-kbd" title="Shortcut key">P</span>
+            </button>
+
+            <button class="choice-btn btn-scissors" data-choice="scissors" aria-label="Select Scissors">
+                <div class="btn-icon">
+                    <i class="fa-solid fa-hand-scissors"></i>
+                </div>
+                <span class="btn-label">Scissors</span>
+                <span class="btn-kbd" title="Shortcut key">S</span>
+            </button>
+        </section>
+
+        <!-- Footer Controls & Hints -->
+        <footer class="game-footer">
+            <button id="reset-btn" class="reset-btn" aria-label="Reset Game">
+                <i class="fa-solid fa-rotate-right"></i> Reset Game
+            </button>
+            <p class="shortcut-tip">
+                <i class="fa-regular fa-keyboard"></i> Shortcut: Press <kbd>R</kbd>, <kbd>P</kbd>, or <kbd>S</kbd> on your keyboard
+            </p>
+        </footer>
+    </main>
+
     <script src="script.js"></script>
 </body>
 </html>
